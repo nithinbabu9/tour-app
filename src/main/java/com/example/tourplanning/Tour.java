@@ -4,7 +4,7 @@ import jakarta.persistence.*;
 
 @Entity
 @Table(name = "tours")
-public class Tour {
+public class TourApp {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
