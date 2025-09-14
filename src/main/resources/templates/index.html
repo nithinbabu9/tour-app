@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Tour Planning</title>
+    <!-- Link your CSS here -->
+    <link rel="stylesheet" th:href="@{/style.css}" />
+</head>
+<body>
+<div class="container">
+    <h1>Tour Planning</h1>
+
+    <section class="card">
+        <h2>Add Tour</h2>
+        <form th:action="@{/add}" th:object="${tour}" method="post">
+            <label>Destination:
+                <input type="text" th:field="*{destination}" required />
+            </label>
+            <label>Price:
+                <input type="number" step="0.01" th:field="*{price}" required />
+            </label>
+            <label>Description:
+                <textarea th:field="*{description}"></textarea>
+            </label>
+            <button type="submit">Add</button>
+        </form>
+    </section>
+
+    <section class="card">
+        <h2>All Tours</h2>
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Destination</th>
+                <th>Price</th>
+                <th>Description</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="t : ${tours}">
+                <td th:text="${t.id}">1</td>
+                <td th:text="${t.destination}">Paris</td>
+                <td th:text="${t.price}">1200</td>
+                <td th:text="${t.description}">Nice</td>
+                <td>
+                    <a th:href="@{'/edit/' + ${t.id}}">Edit</a> |
+                    <a th:href="@{'/delete/' + ${t.id}}"
+                       onclick="return confirm('Delete this tour?');">Delete</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</div>
+</body>
+</html>
